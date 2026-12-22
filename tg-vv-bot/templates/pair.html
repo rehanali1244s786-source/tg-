@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enter OTP</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Enter OTP</h1>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <form method="post" action="/otp">
+      {% if needs_password %}
+        <label for="password">2FA Password</label>
+        <input id="password" name="password" type="password" required autofocus>
+      {% else %}
+        <label for="code">Telegram code</label>
+        <input id="code" name="code" type="text" inputmode="numeric" placeholder="12345" required autofocus>
+      {% endif %}
+      <button type="submit">Verify</button>
+    </form>
+    <p class="muted small">Code arrives in Telegram itself, from the official service chat.</p>
+  </main>
+</body>
+</html>
