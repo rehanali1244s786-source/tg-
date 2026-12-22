@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pair Telegram Session</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Pair Telegram Session</h1>
+    <p class="muted">Enter your Telegram numeric user id and your phone number.</p>
+    <p class="muted small">Get your user id by sending <code>.id</code> to the bot, or use <a href="https://t.me/userinfobot" target="_blank">@userinfobot</a>.</p>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <form method="post" action="/pair">
+      <label for="user_id">Telegram user id</label>
+      <input id="user_id" name="user_id" type="text" inputmode="numeric" placeholder="123456789" required>
+      <label for="phone">Phone number</label>
+      <input id="phone" name="phone" type="tel" placeholder="+923001234567" required>
+      <button type="submit">Send code</button>
+    </form>
+    <p class="muted small">After linking, use <code>.vv</code> and <code>.autoview</code> in the bot.</p>
+  </main>
+</body>
+</html>
